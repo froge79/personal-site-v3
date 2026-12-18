@@ -4,7 +4,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { GameOfLife } from "@/components/GameOfLife";
 
 export default function HomePage() {
-  const posts = getFeaturedPosts();
+  const posts = getFeaturedPosts().slice(0, 3);
 
   return (
     <div className="site site-home">
@@ -22,7 +22,7 @@ export default function HomePage() {
           <span className="status-dot" aria-hidden="true">
             <span className="status-dot-ping" />
           </span>
-          <span>writing application essays and bingeing succession..</span>
+          <span>planning for the future..</span>
         </div>
       </header>
 

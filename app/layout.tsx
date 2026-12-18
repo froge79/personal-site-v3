@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     default: "Samuel X",
     template: "%s · Samuel X",
   },
-  description: "Writing on software, systems, and whatever else.",
+  description: "personal site",
 };
 
 export default function RootLayout({

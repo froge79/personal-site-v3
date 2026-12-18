@@ -55,7 +55,7 @@ export default function AboutPage() {
           Bad, Succession, Shogun&#41;.
         </p>
         <p>
-          I like classical music and dance music &#40;pls don&apos;t call it edm or rave music&#41;, particularly techno and house. I listen to big-room/festival tracks and underground/club tracks. Currently playing:
+          I like classical music and dance music, particularly techno and house. I listen to big-room/festival tracks and underground tracks. Currently playing:
         </p>
         <iframe
           src="https://open.spotify.com/embed/track/1DCm6kI9tCSrzjud8pL62C?utm_source=generator&si=928f4517d1474b32"
