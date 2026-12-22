@@ -55,10 +55,10 @@ export default function AboutPage() {
           Bad, Succession, Shogun&#41;.
         </p>
         <p>
-          I like classical music and dance music, particularly techno and house. I listen to big-room/festival tracks and underground tracks. Currently playing:
+          I like classical music and dance music. Currently playing:
         </p>
         <iframe
-          src="https://open.spotify.com/embed/track/1DCm6kI9tCSrzjud8pL62C?utm_source=generator&si=928f4517d1474b32"
+          src="https://open.spotify.com/embed/track/7za2bHIESAb7RVIhQzwn6H?utm_source=generator&si=56d3e4a467414b98"
           title="Spotify player"
           width="100%"
           height="152"
@@ -69,19 +69,7 @@ export default function AboutPage() {
         />
 
         <p>
-          I also love bass fishing and
-          {" "}
-          <a
-            href="https://www.tacklewarehouse.com/"
-            className="link-tacklewarehouse"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            tackle
-          </a>.
-        </p>
-        <p>
-          I&apos;m an agonistic. I lean towards Christianity.
+          Other interests: bass fishing, agnosticism, freeride ski, pnw nature
         </p>
       </div>
     </div>

@@ -7,6 +7,24 @@
   --text-faint: #71717a;
   --accent: #e4e4e7;
   --accent-hover: #ffffff;
+  --life-cell: rgb(122, 168, 214);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-bg: rgba(255, 255, 255, 0.035);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafafa;
+  --bg-subtle: rgba(15, 23, 42, 0.05);
+  --border: #d4dbe6;
+  --text: #18181b;
+  --text-muted: #52525b;
+  --text-faint: #71717a;
+  --accent: #18181b;
+  --accent-hover: #2563eb;
+  --life-cell: rgb(59, 105, 160);
+  --panel-border: rgba(15, 23, 42, 0.1);
+  --panel-bg: rgba(255, 255, 255, 0.5);
 }
 
 *,
@@ -34,6 +52,16 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   isolation: isolate;
+}
+
+/* Light mode uses a plain background (html bg is left unset so body's bg
+   propagates to the canvas). */
+html[data-theme="light"] body {
+  background-color: #fafafa;
+}
+
+html[data-theme="light"] body::before {
+  display: none;
 }
 
 body::before {
@@ -83,7 +111,7 @@ a:hover {
 .site {
   max-width: 40rem;
   margin: 0 auto;
-  padding: 3rem 1.5rem 6rem;
+  padding: 12vh 1.5rem 6rem;
   animation: fade-up 350ms ease-out both;
 }
 
@@ -105,16 +133,10 @@ a:hover {
 }
 
 .site-home {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   min-height: 100vh;
-  padding-top: 2rem;
-  padding-bottom: 2rem;
 }
 
-/* Sits right under the post list (the home page is vertically centered and
-   capped at three posts) rather than being pinned to the viewport bottom. */
+/* Sits right under the post list rather than being pinned to the viewport bottom. */
 .home-footer {
   margin-top: 2rem;
 }
@@ -139,6 +161,24 @@ a:hover {
 
 .site-title:hover {
   color: var(--accent-hover);
+}
+
+.site-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.site-header-row .status-badge {
+  margin-top: 0;
+}
+
+.site-bio {
+  margin-top: 1.1rem;
+  color: var(--text);
+  line-height: 1.65;
 }
 
 .site-description {
@@ -224,9 +264,9 @@ a:hover {
 .life-panel {
   height: 10rem;
   margin-bottom: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--panel-border);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--panel-bg);
   overflow: hidden;
 }
 
@@ -243,6 +283,20 @@ a:hover {
     #000 90%,
     transparent
   );
+}
+
+/* Inverted pendulum */
+
+.pendulum {
+  height: 10rem;
+  margin-bottom: 1.25rem;
+}
+
+.pendulum-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
 }
 
 /* Blog index */
@@ -313,6 +367,23 @@ a:hover {
   color: var(--text-muted);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.post-list-label {
+  margin-bottom: 0.4rem;
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-home .post-item {
+  padding-block: 0.625rem;
+}
+
+.site-home .post-list-more {
+  padding-top: 0.625rem;
 }
 
 /* Breadcrumbs */
@@ -854,4 +925,76 @@ a:hover {
 
 .site-home .site-header {
   margin-bottom: 2rem;
+}
+
+/* Light-mode adjustments */
+
+html[data-theme="light"] .prose a.link-england {
+  color: #1e3a8a;
+}
+
+html[data-theme="light"] .prose a.link-england:hover {
+  color: #2563eb;
+}
+
+html[data-theme="light"] .prose a.link-chelsea {
+  color: #1d4ed8;
+}
+
+html[data-theme="light"] .prose a.link-chelsea:hover {
+  color: #3b82f6;
+}
+
+html[data-theme="light"] .prose a.link-letterboxd {
+  color: #c25e00;
+}
+
+/* code blocks use a dark syntax theme, so keep them dark in both modes */
+html[data-theme="light"] .prose pre {
+  background: #0d1117 !important;
+  border-color: #27272a;
+}
+
+/* Theme toggle */
+
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  background: var(--bg-subtle);
+}
+
+.theme-toggle svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+html[data-theme="light"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+html[data-theme="light"] .theme-toggle .icon-moon {
+  display: none;
 }

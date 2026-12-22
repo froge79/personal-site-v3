@@ -8,7 +8,7 @@ const DOT_RADIUS = 1.5;
 const GENERATION_MS = 1000;
 const FADE_MS = 500;
 const SEED_DENSITY = 0.28;
-const CELL_COLOR = "rgb(122, 168, 214)";
+const FALLBACK_CELL_COLOR = "rgb(122, 168, 214)";
 const MAX_ALPHA = 0.55;
 const STALE_LIMIT = 3; // stagnant generations tolerated before a nudge
 
@@ -126,7 +126,10 @@ export function GameOfLife() {
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = CELL_COLOR;
+      ctx.fillStyle =
+        getComputedStyle(document.documentElement)
+          .getPropertyValue("--life-cell")
+          .trim() || FALLBACK_CELL_COLOR;
 
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
@@ -243,6 +246,13 @@ export function GameOfLife() {
 
     document.addEventListener("visibilitychange", sync);
 
+    // repaint immediately when the theme flips (matters when animation is idle)
+    const themeObserver = new MutationObserver(draw);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     resize();
     sync();
 
@@ -250,6 +260,7 @@ export function GameOfLife() {
       stop();
       observer.disconnect();
       visibility.disconnect();
+      themeObserver.disconnect();
       document.removeEventListener("visibilitychange", sync);
     };
   }, []);
